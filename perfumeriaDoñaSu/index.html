@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumeria doña Su</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="catalog">
+        <figure>
+            <img src="1.jpeg" alt="Perfume 1">
+            <figcaption class="caption">
+                Alhambra Glacier Bold —  <br>
+                <span class="price">$</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="2.jpeg" alt="Perfume 2">
+            <figcaption class="caption">
+                Armaf Club de Nuit Urban -<br>
+                <span class="price">$22.00</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="3.jpeg" alt="Perfume 3">
+            <figcaption class="caption">
+                Alhambra Salvo Intense — <br>
+                <span class="price">$</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="4.jpeg" alt="Perfume 4">
+            <figcaption class="caption">
+                Lattafa Asad  <br>
+                <span class="price">$</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="5.jpeg" alt="Perfume 5">
+            <figcaption class="caption">
+                Valentino Donna Born In Roma <br>
+                <span class="price">$</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="6.jpeg" alt="Perfume 6">
+            <figcaption class="caption">
+                Rome Imagine  <br>
+                <span class="price">$12.00</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="8.jpeg" alt="Perfume 8">
+            <figcaption class="caption">
+                Jean Paul Gaultier La Belle Le Parfum<br>
+                <span class="price">$0000</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="9.jpeg" alt="Perfume 9">
+            <figcaption class="caption">
+                EdP "Noche Estelar" — 50 ml<br>
+                <span class="price">$24.00</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="10.jpeg" alt="Perfume 10">
+            <figcaption class="caption">
+                Afnan 9PM Rebel <br>
+                <span class="price">$</span>
+            </figcaption>
+        </figure>
+        <figure>
+            <img src="11.jpeg" alt="Perfume 11">
+            <figcaption class="caption">
+                LipiSin Victoria <br>
+                <span class="price">$</span>
+            </figcaption>
+            </figure>
+        <figure>
+            <img src="7.jpeg" alt="Perfume 7">
+            <figcaption class="caption">
+                Rome Pour Homme<br>
+                <span class="price">$6.00</span>
+            </figcaption>
+        </figure>
+    </section>
+    <!-- Botón flotante del carrito -->
+    <button id="cart-button" aria-label="Abrir carrito" title="Carrito">🛒 <span id="cart-count">0</span></button>
+
+    <!-- Modal de carrito -->
+    <div id="cart-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-action="close"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <header class="modal-header">
+                <h2 id="cart-title">Tu carrito</h2>
+                <button class="close-btn" data-action="close">✕</button>
+            </header>
+            <div class="modal-body">
+                <ul id="cart-items"></ul>
+                <div class="cart-total">Total: <span id="cart-total">$0.00</span></div>
+            </div>
+            <footer class="modal-footer">
+                <button id="clear-cart" class="muted">Vaciar</button>
+                <button id="checkout-btn" class="primary">Comprar</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal de checkout (formulario) -->
+    <div id="checkout-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-action="close"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+            <header class="modal-header">
+                <h2 id="checkout-title">Confirmar compra</h2>
+                <button class="close-btn" data-action="close">✕</button>
+            </header>
+            <form id="checkout-form" class="modal-body">
+                <label>Nombre completo<br><input name="name" required placeholder="Tu nombre"></label>
+                <label>Dirección de entrega<br><input name="address" required placeholder="Calle, ciudad, CP"></label>
+                <label>Teléfono<br><input name="phone" required placeholder="Código país + número"></label>
+                <div class="form-note">Verifica que tu número incluya el código de país (ej. 521XXXXXXXXXX).</div>
+                <div class="modal-footer">
+                    <button type="button" class="muted" data-action="close">Cancelar</button>
+                    <button type="submit" class="primary">Enviar pedido</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Overlay de entrada: Cliente o Administrador -->
+    <div id="entry-overlay" class="entry-overlay" aria-hidden="false">
+        <div class="entry-card">
+            <h2>Bienvenido</h2>
+            <p>¿Eres cliente o administrador?</p>
+            <div class="entry-actions">
+                <button id="as-client" class="primary">Cliente</button>
+                <button id="as-admin" class="muted">Administrador</button>
+            </div>
+            <div id="admin-pass" class="admin-pass" style="display:none;">
+                <label>Contraseña de administrador<br><input id="admin-password" type="password" placeholder="Ingresa la contraseña"></label>
+                <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end;"><button id="cancel-admin" class="muted">Cancelar</button><button id="submit-admin" class="primary">Entrar</button></div>
+            </div>
+            <div class="entry-foot">Modo demo: contraseña de administrador requerida.</div>
+        </div>
+    </div>
+
+    <!-- Modal Admin: gestionar productos -->
+    <div id="admin-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-action="close"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+            <header class="modal-header">
+                <h2 id="admin-title">Panel de Administración</h2>
+            </header>
+            <div class="modal-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong>Productos</strong>
+                    <button id="admin-add" class="primary">+ Agregar</button>
+                </div>
+                <ul id="admin-items"></ul>
+            </div>
+            <footer class="modal-footer">
+                <button class="muted" data-action="close">Cerrar</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal Admin: formulario Agregar/Editar -->
+    <div id="admin-form-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-action="close"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="admin-form-title">
+            <header class="modal-header">
+                <h2 id="admin-form-title">Agregar producto</h2>
+                <button class="close-btn" data-action="close">✕</button>
+            </header>
+            <form id="admin-form" class="modal-body">
+                <label>Imagen (desde tu dispositivo)<br><input id="admin-img-file" name="imgFile" type="file" accept="image/*"></label>
+                <div style="margin-top:8px;text-align:center;"><img id="admin-img-preview" alt="Previsualización" style="max-width:100%;display:none;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.35);"></div>
+                <label>Título<br><input name="title" required placeholder="Nombre del producto"></label>
+                <label>Precio<br><input name="price" required placeholder="12.00"></label>
+                <label>Cantidad disponible<br><input name="qty" required placeholder="ej. 5"></label>
+                <input type="hidden" name="index" value="-1">
+                <div class="modal-footer">
+                    <button type="button" class="muted" data-action="close">Cancelar</button>
+                    <button type="submit" class="primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+        <audio id="bg-audio" loop playsinline style="display:none">
+            <source src="Mariah Carey - All I Want for Christmas Is You (Make My Wish Come True Edition).mp3" type="audio/mpeg">
+        </audio>
+        <script>
+            window.addEventListener('load', function(){
+                const audio = document.getElementById('bg-audio');
+                audio.volume = 0.85;
+                audio.play().catch(() => {
+                    console.log('Autoplay bloqueado; se requiere interacción de usuario para iniciar el audio.');
+                    const btn = document.createElement('button');
+                    btn.textContent = 'Tocar música navideña';
+                    btn.style.cssText = 'position:fixed;bottom:16px;right:16px;padding:8px 12px;border-radius:8px;background:#c22;color:#fff;border:none;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:9999;font-weight:600;';
+                    btn.addEventListener('click', function(){ audio.play(); btn.remove(); });
+                    document.body.appendChild(btn);
+                });
+            });
+        </script>
+
+        <script>
+            // Mostrar/ocultar captions en dispositivos táctiles (tap)
+            (function(){
+                const figures = document.querySelectorAll('.catalog figure');
+                figures.forEach(f => {
+                    f.addEventListener('click', function(e){
+                        // Si ya tiene la clase, permitir que el enlace u otra interacción se haga
+                        if (f.classList.contains('show')) {
+                            f.classList.remove('show');
+                        } else {
+                            // cerrar otras abiertas
+                            figures.forEach(x => x.classList.remove('show'));
+                            f.classList.add('show');
+                        }
+                    });
+                });
+                // Cerrar captions al tocar fuera
+                document.addEventListener('click', function(e){
+                    if (!e.target.closest('.catalog')) {
+                        figures.forEach(x => x.classList.remove('show'));
+                    }
+                });
+            })();
+        </script>
+        <!-- Script del carrito y checkout (archivo externo) -->
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="script.js"></script>
+</body>
+</html>
